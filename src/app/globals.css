@@ -1,26 +1,79 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg:           #FAFAF8;
+  --bg-dark:      #0D0C1A;
+  --surface:      #FFFFFF;
+  --surface2:     #F4F3F0;
+  --border:       #E8E6E0;
+  --text:         #12111E;
+  --text-muted:   #7A7A8C;
+  --text-inverse: #FAFAF8;
+
+  --brand:        #3D3A8C;
+  --brand-mid:    #5956C8;
+  --brand-light:  #EEEEFF;
+
+  --product-accent: #5956C8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-bg:           var(--bg);
+  --color-bg-dark:      var(--bg-dark);
+  --color-surface:      var(--surface);
+  --color-surface2:     var(--surface2);
+  --color-border:       var(--border);
+  --color-text:         var(--text);
+  --color-text-muted:   var(--text-muted);
+  --color-text-inverse: var(--text-inverse);
+  --color-brand:        var(--brand);
+  --color-brand-mid:    var(--brand-mid);
+  --color-brand-light:  var(--brand-light);
+  --color-product-accent: var(--product-accent);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-display: var(--font-cormorant);
+  --font-sans:    var(--font-dm-sans);
+  --font-mono:    var(--font-dm-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
 }
+
+/* Noise grain overlay for hero sections */
+.noise-layer {
+  position: relative;
+}
+.noise-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+}
+
+/* Slow-drifting orb animations for hero */
+@keyframes drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -30px) scale(1.05); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-30px, 20px) scale(0.97); }
+}
+.orb-a { animation: drift-a 25s ease-in-out infinite; }
+.orb-b { animation: drift-b 32s ease-in-out infinite; }
+
+/* Markdown prose */
+.prose-legal h1 { font-family: var(--font-cormorant); font-size: 2rem; font-weight: 500; margin-bottom: 1.5rem; color: var(--text); }
+.prose-legal h2 { font-family: var(--font-cormorant); font-size: 1.5rem; font-weight: 400; margin-top: 2rem; margin-bottom: 0.75rem; color: var(--text); }
+.prose-legal h3 { font-size: 1rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+.prose-legal p { margin-bottom: 1rem; line-height: 1.7; color: var(--text-muted); }
+.prose-legal ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 1rem; }
+.prose-legal li { margin-bottom: 0.5rem; line-height: 1.7; color: var(--text-muted); }
+.prose-legal strong { color: var(--text); font-weight: 600; }

@@ -36,6 +36,13 @@ yarn-error.log*
 # vercel
 .vercel
 
+# generated sitemap files (produced at build time)
+public/sitemap*.xml
+public/robots.txt
+
+# claude code
+.claude/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
